@@ -1,0 +1,25 @@
+name: Validate Skills
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-skill
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Validate skills format
+        run: uv run validate-skills

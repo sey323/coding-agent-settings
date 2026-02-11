@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coding-agent-settings"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "skills-ref>=0.1.1",
+]
+
+[project.scripts]
+validate-skills = "validate_skills:main"
+
+[tool.setuptools]
+py-modules = ["main", "validate_skills"]
